@@ -1,0 +1,99 @@
+/* ============================================================
+   Footer.css — Glass Footer
+   ============================================================ */
+
+.footer {
+  background: rgba(4, 10, 4, 0.55);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -4px 28px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+  padding: 44px 28px;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.footer__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity var(--t-fast);
+}
+
+.footer__brand:hover { opacity: 0.80; }
+
+.footer__brand-icon {
+  width: 34px; height: 34px;
+  background: var(--gradient-leaf);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: white;
+  box-shadow: var(--glow-leaf);
+}
+
+.footer__brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.82);
+}
+
+.footer__links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer__link {
+  color: rgba(255,255,255,0.40);
+  font-size: 14px;
+  text-decoration: none;
+  padding: 5px 14px;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  transition: all var(--t-fast);
+}
+
+.footer__link:hover {
+  color: rgba(255,255,255,0.82);
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.10);
+}
+
+.footer__divider {
+  width: 100%;
+  max-width: 480px;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.footer__school { font-size: 13px; color: rgba(255,255,255,0.36); }
+.footer__copy   { font-size: 13px; color: rgba(255,255,255,0.24); }
+
+.footer__copy span {
+  color: #f87171;
+  animation: pulse 2.4s ease-in-out infinite;
+  display: inline-block;
+}

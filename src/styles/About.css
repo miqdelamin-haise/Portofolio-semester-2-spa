@@ -1,0 +1,500 @@
+/* ============================================================
+   About.css — The most beautiful page
+   ============================================================ */
+
+.about { padding: 72px 0 100px; }
+
+.about__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.about__header {
+  margin-bottom: 56px;
+  animation: fadeInUp 0.7s var(--t-slow) both;
+}
+
+/* ════════════════════════════════════════════
+   TWO-COLUMN PROFILE
+════════════════════════════════════════════ */
+.about__profile {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 28px;
+  margin-bottom: 64px;
+  align-items: start;
+}
+
+/* ── LEFT: Profile card ── */
+.about__photo-card {
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-deep), var(--glass-shine);
+  border-radius: var(--r-xl);
+  padding: 36px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  position: sticky;
+  top: calc(var(--nav-height) + 28px);
+  animation: fadeInUp 0.7s var(--t-slow) 0.12s both;
+  transition: all var(--t-base);
+}
+
+.about__photo-card:hover {
+  border-color: rgba(134,187,90,0.35);
+  box-shadow: var(--glass-shadow-hover), var(--glow-leaf), var(--glass-shine);
+  transform: translateY(-4px);
+}
+
+/* Avatar — slow float */
+.about__avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--gradient-leaf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  flex-shrink: 0;
+  box-shadow: var(--glow-leaf), 0 8px 32px rgba(0,0,0,0.35);
+  animation: floatYSlow 6s ease-in-out infinite;
+  border: 3px solid rgba(255,255,255,0.20);
+}
+
+.about__photo-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.45);
+  letter-spacing: -0.3px;
+}
+
+.about__photo-status {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  max-width: 200px;
+}
+
+.about__info-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.about__info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.62);
+  text-align: left;
+  background: var(--glass-bg-light);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r-sm);
+  padding: 9px 13px;
+  transition: all var(--t-fast);
+}
+
+.about__info-item:hover {
+  background: var(--glass-bg);
+  border-color: rgba(255,255,255,0.13);
+  color: rgba(255,255,255,0.82);
+}
+
+.about__info-icon { font-size: 15px; flex-shrink: 0; }
+
+/* ── RIGHT: Details ── */
+.about__details {
+  animation: fadeInUp 0.7s var(--t-slow) 0.18s both;
+}
+
+.about__section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--c-leaf-2);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about__section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.10);
+}
+
+/* ════════════════════════════════════════════
+   BIO GLASS CARD  — Premium Glassmorphism
+════════════════════════════════════════════ */
+.bio-glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 32px 36px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: all var(--t-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.bio-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(134, 187, 90, 0.50), transparent);
+  opacity: 0;
+  transition: opacity var(--t-base);
+}
+
+.bio-glass-card:hover::before { opacity: 1; }
+
+.bio-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transform: translateY(-3px);
+}
+
+.bio-glass-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.bio-glass-card__icon {
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 20px rgba(134, 187, 90, 0.20);
+}
+
+.bio-glass-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.40);
+}
+
+.bio-glass-card__text {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+
+.bio-glass-card__text:last-child { margin-bottom: 0; }
+
+/* ════════════════════════════════════════════
+   THREE INFO CARDS  — Grid + Glassmorphism
+════════════════════════════════════════════ */
+.bio-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.bio-info-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 28px 22px 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: all var(--t-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.bio-info-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent, rgba(255, 255, 255, 0.05));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-base);
+}
+
+.bio-info-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 30px rgba(134, 187, 90, 0.15);
+}
+
+.bio-info-card:hover::before { opacity: 1; }
+
+.bio-info-card__icon-glow {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 24px rgba(134, 187, 90, 0.12);
+  transition: all var(--t-base);
+}
+
+.bio-info-card:hover .bio-info-card__icon-glow {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 32px rgba(134, 187, 90, 0.30);
+  transform: scale(1.08);
+}
+
+.bio-info-card__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: -0.2px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.bio-info-card__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+.bio-info-card__content p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.70;
+}
+
+.bio-info-card__content p + p { margin-top: 6px; }
+
+.bio-info-card__list {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.bio-info-card__list li {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.50;
+  padding-left: 16px;
+  position: relative;
+}
+
+.bio-info-card__list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--c-leaf-2);
+  font-weight: 700;
+}
+
+/* ════════════════════════════════════════════
+   EDUCATION
+════════════════════════════════════════════ */
+.about__education {
+  margin-bottom: 64px;
+  animation: fadeInUp 0.7s var(--t-slow) 0.22s both;
+}
+
+.education-list { display: flex; flex-direction: column; gap: 14px; }
+
+.education-item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: 22px 28px;
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  transition: all var(--t-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.education-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gradient-leaf);
+  opacity: 0;
+  transition: opacity var(--t-base);
+}
+
+.education-item:hover {
+  transform: translateX(8px);
+  border-color: rgba(134,187,90,0.35);
+  box-shadow: var(--glass-shadow-hover), var(--glow-leaf), var(--glass-shine);
+}
+
+.education-item:hover::before { opacity: 1; }
+
+.education-item__icon {
+  font-size: 28px;
+  width: 58px; height: 58px;
+  background: var(--glass-bg-strong);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine);
+  transition: transform var(--t-base);
+}
+
+.education-item:hover .education-item__icon { transform: scale(1.08) rotate(-3deg); }
+
+.education-item__level {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--c-leaf-2);
+  margin-bottom: 4px;
+}
+
+.education-item__name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 3px;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+}
+
+.education-item__year { font-size: 13px; color: var(--color-text-muted); }
+
+/* ════════════════════════════════════════════
+   SKILLS
+════════════════════════════════════════════ */
+.about__skills { animation: fadeInUp 0.7s var(--t-slow) 0.28s both; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.skill-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: 18px 22px;
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  transition: all var(--t-base);
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(134,187,90,0.38);
+  box-shadow: var(--glass-shadow-hover), var(--glow-leaf), var(--glass-shine);
+}
+
+.skill-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.skill-card__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.90);
+}
+
+.skill-card__icon { font-size: 17px; }
+
+.skill-card__pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-leaf-2);
+}
+
+.skill-bar {
+  height: 5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.skill-bar__fill {
+  height: 100%;
+  background: var(--gradient-leaf);
+  border-radius: var(--r-full);
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 10px rgba(134,187,90,0.55);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .about__profile { grid-template-columns: 1fr; }
+  .about__photo-card { position: static; flex-direction: row; text-align: left; flex-wrap: wrap; }
+  .bio-cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .bio-glass-card { padding: 24px 20px; }
+  .bio-cards-grid { grid-template-columns: 1fr; gap: 14px; }
+  .bio-info-card { padding: 24px 18px 20px; }
+}
+
+@media (max-width: 540px) {
+  .about { padding: 52px 0 80px; }
+  .about__inner { padding: 0 16px; }
+  .about__photo-card { flex-direction: column; text-align: center; padding: 28px 18px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .education-item { padding: 18px 18px; }
+}

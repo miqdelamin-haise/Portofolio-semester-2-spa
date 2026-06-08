@@ -1,0 +1,319 @@
+/* ============================================================
+   MusicPlayer.css — Floating glass audio controller
+   Position: fixed bottom-right, z-index 10000
+   ============================================================ */
+
+.music-player {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: all;
+}
+
+/* ── Floating bubble button ── */
+.music-player__bubble {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 20px rgba(134, 187, 90, 0.20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  order: 2;
+}
+
+.music-player__bubble:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.08);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(134, 187, 90, 0.35);
+}
+
+.music-player__bubble-icon { font-size: 22px; }
+
+/* Live activity dot on bubble */
+.music-player__live {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #86bb5a;
+  box-shadow: 0 0 8px rgba(134, 187, 90, 0.80);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* ── Panel ── */
+.music-player__panel {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 0 36px rgba(134, 187, 90, 0.10);
+  border-radius: 24px;
+  padding: 20px;
+  min-width: 250px;
+  max-width: 290px;
+  order: 1;
+  animation: fadeInUp 0.28s ease;
+}
+
+/* ── Section ── */
+.mp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-section__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-section__icon { font-size: 20px; flex-shrink: 0; }
+
+.mp-section__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+  line-height: 1.2;
+}
+
+.mp-section__sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.48);
+  margin: 2px 0 0;
+}
+
+/* Status dot */
+.mp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: background 0.3s ease;
+}
+
+.mp-dot--on {
+  background: #86bb5a;
+  box-shadow: 0 0 8px rgba(134, 187, 90, 0.75);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── Error state ── */
+.mp-error {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: rgba(248,113,113,0.10);
+  border: 1px solid rgba(248,113,113,0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12px;
+}
+
+.mp-error > span { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+.mp-error__title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f87171;
+  margin: 0 0 5px;
+}
+
+.mp-error__hint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.48);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mp-error__hint code {
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.70);
+  font-family: monospace;
+  word-break: break-all;
+}
+
+/* ── Playback controls ── */
+.mp-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.mp-btn {
+  flex: 1;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.13);
+  color: rgba(255,255,255,0.78);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.20s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+  font-family: inherit;
+}
+
+.mp-btn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.24);
+  color: #fff;
+}
+
+.mp-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.mp-btn--play {
+  background: rgba(134,187,90,0.14);
+  border-color: rgba(134,187,90,0.30);
+  color: #a3d977;
+}
+
+.mp-btn--play:hover:not(:disabled) {
+  background: rgba(134,187,90,0.24);
+  box-shadow: 0 0 20px rgba(134,187,90,0.30);
+}
+
+.mp-btn--active {
+  background: rgba(134,187,90,0.22) !important;
+  border-color: rgba(134,187,90,0.44) !important;
+  color: #a3d977 !important;
+}
+
+.mp-btn--muted {
+  background: rgba(248,113,113,0.14) !important;
+  border-color: rgba(248,113,113,0.28) !important;
+  color: #f87171 !important;
+}
+
+/* Ambient toggle — full width */
+.mp-btn--ambient {
+  flex: none;
+  width: 100%;
+  height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 12px;
+  letter-spacing: 0.2px;
+}
+
+.mp-btn--ambient-on {
+  background: rgba(134,187,90,0.18) !important;
+  border-color: rgba(134,187,90,0.40) !important;
+  color: #a3d977 !important;
+  box-shadow: 0 0 22px rgba(134,187,90,0.25) !important;
+}
+
+/* ── Volume row ── */
+.mp-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-volume__icon { font-size: 13px; flex-shrink: 0; }
+
+.mp-volume__pct {
+  font-size: 11px;
+  color: rgba(255,255,255,0.40);
+  min-width: 30px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Range slider */
+.mp-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+.mp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #86bb5a;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(134,187,90,0.60);
+  border: 2px solid rgba(255,255,255,0.25);
+  transition: transform 0.15s ease;
+}
+
+.mp-slider::-webkit-slider-thumb:hover { transform: scale(1.25); }
+
+.mp-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #86bb5a;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+/* ── Divider ── */
+.mp-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 4px 0;
+}
+
+/* ── Loading / Hint ── */
+.mp-loading {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+}
+
+.mp-hint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.36);
+  line-height: 1.5;
+  text-align: center;
+  padding: 0 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .music-player { bottom: 16px; right: 14px; }
+  .music-player__panel { min-width: 220px; max-width: 260px; padding: 16px; }
+}

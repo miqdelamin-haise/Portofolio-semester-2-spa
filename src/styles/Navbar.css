@@ -1,0 +1,176 @@
+/* ============================================================
+   Navbar.css — Cinematic Glass Navbar
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  background: rgba(6, 14, 6, 0.42);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 4px 28px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+  z-index: 100;   /* leaves are 9999, music 10000 — navbar shows glass through leaves */
+  transition: background var(--t-base);
+}
+
+.navbar__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Brand ── */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity var(--t-fast);
+}
+
+.navbar__brand:hover { opacity: 0.82; }
+
+.navbar__brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-leaf);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 900;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: var(--glow-leaf);
+  transition: box-shadow var(--t-base), transform var(--t-base);
+}
+
+.navbar__brand:hover .navbar__brand-icon {
+  transform: rotate(-6deg) scale(1.07);
+  box-shadow: var(--glow-strong);
+}
+
+/* ── Desktop links ── */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navbar__link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: var(--r-full);
+  color: rgba(255,255,255,0.60);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all var(--t-fast);
+  border: 1px solid transparent;
+}
+
+.navbar__link:hover {
+  color: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.navbar__link--active {
+  color: #fff;
+  background: rgba(134, 187, 90, 0.18);
+  border-color: rgba(134, 187, 90, 0.38);
+  box-shadow: 0 0 18px rgba(134,187,90,0.22), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+
+.navbar__link-icon { font-size: 14px; }
+
+/* ── Hamburger ── */
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.navbar__toggle:hover {
+  background: rgba(255,255,255,0.13);
+  border-color: rgba(255,255,255,0.22);
+}
+
+.navbar__toggle-bar {
+  width: 18px;
+  height: 2px;
+  background: rgba(255,255,255,0.82);
+  border-radius: 2px;
+}
+
+/* ── Mobile dropdown ── */
+.navbar__mobile {
+  display: none;
+  position: absolute;
+  top: var(--nav-height);
+  left: 0; right: 0;
+  background: rgba(6, 14, 6, 0.82);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+  padding: 14px 20px 22px;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.55);
+  animation: fadeIn 0.2s ease;
+}
+
+.navbar__mobile--open { display: flex; }
+
+.navbar__mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: var(--r-md);
+  color: rgba(255,255,255,0.62);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all var(--t-fast);
+  border: 1px solid transparent;
+}
+
+.navbar__mobile-link:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.95);
+}
+
+.navbar__mobile-link--active {
+  background: rgba(134,187,90,0.16);
+  border-color: rgba(134,187,90,0.32);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .navbar__links  { display: none; }
+  .navbar__toggle { display: flex; }
+  .navbar__inner  { padding: 0 20px; }
+}

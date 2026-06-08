@@ -1,0 +1,322 @@
+/* ============================================================
+   Global.css — Premium Cinematic Glassmorphism Design System
+   Nature · Golden Hour · Calm · Elegant · Immersive
+   ============================================================ */
+
+:root {
+  /* ── Glass ── */
+  --glass-bg:           rgba(255, 255, 255, 0.08);
+  --glass-bg-strong:    rgba(255, 255, 255, 0.13);
+  --glass-bg-card:      rgba(255, 255, 255, 0.08);
+  --glass-bg-light:     rgba(255, 255, 255, 0.04);
+  --glass-border:       rgba(255, 255, 255, 0.18);
+  --glass-border-hover: rgba(255, 255, 255, 0.30);
+  --glass-border-leaf:  rgba(134, 187, 90, 0.38);
+  --glass-blur:         blur(30px);
+  --glass-blur-md:      blur(20px);
+  --glass-blur-sm:      blur(12px);
+  --glass-shadow:       0 12px 40px rgba(0, 0, 0, 0.25);
+  --glass-shadow-hover: 0 22px 60px rgba(0, 0, 0, 0.40);
+  --glass-shadow-deep:  0 32px 80px rgba(0, 0, 0, 0.45);
+  --glass-shine:        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+
+  /* ── Nature palette ── */
+  --c-leaf:      #86bb5a;
+  --c-leaf-2:    #a3d977;
+  --c-leaf-dark: #5a8f3c;
+  --c-bark:      #c8965a;
+  --c-sun:       #f0c060;
+  --c-sky:       #7ab8e8;
+  --c-moss:      #4a7a36;
+
+  /* ── Text ── */
+  --color-text:       rgba(255, 255, 255, 0.93);
+  --color-text-muted: rgba(255, 255, 255, 0.62);
+  --color-text-dim:   rgba(255, 255, 255, 0.36);
+  --color-heading:    #ffffff;
+
+  /* ── Gradients ── */
+  --gradient-nature: linear-gradient(135deg, #86bb5a, #c8965a, #f0c060);
+  --gradient-leaf:   linear-gradient(135deg, #4a7a36, #86bb5a, #a3d977);
+  --gradient-sky:    linear-gradient(135deg, #7ab8e8, #b89ef0);
+  --gradient-text:   linear-gradient(135deg, #a3d977, #f0c060, #7ab8e8);
+
+  /* ── Glow ── */
+  --glow-leaf:    0 0 28px rgba(134, 187, 90, 0.52);
+  --glow-sun:     0 0 32px rgba(240, 192, 96, 0.48);
+  --glow-strong:  0 0 52px rgba(134, 187, 90, 0.38);
+
+  /* ── Layout ── */
+  --nav-height: 68px;
+  --page-max:   1120px;
+  --pad:        32px;
+
+  /* ── Typography ── */
+  --font-sans: system-ui, 'Segoe UI', Roboto, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', ui-monospace, Consolas, monospace;
+
+  /* ── Radius ── */
+  --r-xs:   6px;
+  --r-sm:   10px;
+  --r-md:   16px;
+  --r-lg:   22px;
+  --r-xl:   30px;   /* spec requires 30px */
+  --r-2xl:  38px;
+  --r-full: 9999px;
+
+  /* ── Transitions ── */
+  --t-fast: 0.20s ease;
+  --t-base: 0.32s ease;
+  --t-slow: 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ══════════════════════════════════════════════
+   RESET
+══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  min-height: 100vh;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background: #0b160b; /* earthy dark green fallback */
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+a      { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+input, textarea, select { font-family: inherit; }
+img    { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+
+/* ══════════════════════════════════════════════
+   VIDEO BACKGROUND  z-index: -3
+══════════════════════════════════════════════ */
+.video-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: -3;
+  animation: kenBurns 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes kenBurns {
+  0%   { transform: scale(1.00); }
+  100% { transform: scale(1.08); }
+}
+
+/* ══════════════════════════════════════════════
+   DARK OVERLAY  z-index: -2
+══════════════════════════════════════════════ */
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.42) 55%,
+    rgba(0, 0, 0, 0.50) 100%
+  );
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════
+   APP SHELL  z-index: 1
+══════════════════════════════════════════════ */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: var(--nav-height);
+}
+
+/* ══════════════════════════════════════════════
+   GLASSMORPHISM  — shared rules
+══════════════════════════════════════════════ */
+
+/* Every visible component uses these values */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  border-radius: var(--r-xl);
+}
+
+.glass-panel:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover), var(--glass-shine);
+  transform: translateY(-6px);
+}
+
+/* ══════════════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════════════ */
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-nature {
+  background: var(--gradient-nature);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  color: var(--color-heading);
+  margin-bottom: 8px;
+  letter-spacing: -0.8px;
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.55);
+}
+
+.section-sub {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  margin-bottom: 48px;
+  line-height: 1.70;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--c-leaf-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: var(--r-md);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--t-base);
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--gradient-leaf);
+  color: white;
+  box-shadow: var(--glow-leaf);
+}
+
+.btn--primary:hover {
+  filter: brightness(1.14);
+  transform: translateY(-4px);
+  box-shadow: var(--glow-strong);
+}
+
+.btn--outline {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  color: var(--color-text);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine);
+}
+
+.btn--outline:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+}
+
+.btn:active { transform: scale(0.97) translateY(0); }
+
+/* ══════════════════════════════════════════════
+   LAYOUT HELPER
+══════════════════════════════════════════════ */
+.container {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-13px); }
+}
+
+@keyframes floatYSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.80); }
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLBAR & SELECTION
+══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(134,187,90,0.30); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(134,187,90,0.50); }
+::selection { background: rgba(134,187,90,0.35); color: #fff; }
